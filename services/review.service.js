@@ -14,7 +14,7 @@ import { getActiveUserOrThrow } from './auth.service.js';
 import { toPlainRecord, toIsoOrNull } from './legalPage.service.js';
 import mediaService, {
   CLOUDINARY_FOLDERS,
-  isSafeJapaikaEcomPublicId,
+  isSafeAstroUpaayEcomPublicId,
 } from './media.service.js';
 import { MAX_REVIEW_IMAGES } from '../middlewares/upload.middleware.js';
 import { AppError } from '../utils/http.js';
@@ -108,11 +108,11 @@ export function serializeReviewImages(rawImages) {
 function collectSafeReviewPublicIds(rawImages) {
   return extractStoredReviewImages(rawImages)
     .map((item) => item.publicId)
-    .filter((publicId) => isSafeJapaikaEcomPublicId(publicId));
+    .filter((publicId) => isSafeAstroUpaayEcomPublicId(publicId));
 }
 
 async function cleanupCloudinaryAssets(publicIds = []) {
-  const uniqueIds = [...new Set(publicIds.filter((id) => isSafeJapaikaEcomPublicId(id)))];
+  const uniqueIds = [...new Set(publicIds.filter((id) => isSafeAstroUpaayEcomPublicId(id)))];
   for (const publicId of uniqueIds) {
     await mediaService.deleteImageByPublicId(publicId);
   }

@@ -19,7 +19,7 @@ describe('Customer Profile, Address Book & Postal Code Auto-Fill integration tes
 
   before(async () => {
     customer = await User.create({
-      email: `profile.${runTag}@japaika-test.local`,
+      email: `profile.${runTag}@astroupaay-test.local`,
       isEmailVerified: true,
       status: 'active',
     });
@@ -27,7 +27,7 @@ describe('Customer Profile, Address Book & Postal Code Auto-Fill integration tes
     customerCookie = `${ACCESS_COOKIE_NAME}=${signAccessToken(customer)}`;
 
     otherCustomer = await User.create({
-      email: `other.${runTag}@japaika-test.local`,
+      email: `other.${runTag}@astroupaay-test.local`,
       isEmailVerified: true,
       status: 'active',
     });

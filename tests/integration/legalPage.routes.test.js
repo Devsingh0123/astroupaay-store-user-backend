@@ -22,11 +22,11 @@ describe('Customer Legal Pages API integration tests (/api/v1/legal-pages)', () 
     publishedFirst = await LegalPage.create({
       title: `Privacy Policy (${runTag})`,
       slug: makeSlug('privacy-policy'),
-      summary: 'How Japaika handles customer data.',
+      summary: 'How AstroUpaay handles customer data.',
       content: '<h1>Privacy Policy</h1><p>We respect your privacy and protect your data.</p>',
       status: LEGAL_PAGE_STATUSES.PUBLISHED,
       sortOrder: -50,
-      seoTitle: 'Privacy Policy | Japaika',
+      seoTitle: 'Privacy Policy | AstroUpaay',
       seoDescription: 'Read our privacy practices.',
       publishedAt,
     });
@@ -107,9 +107,9 @@ describe('Customer Legal Pages API integration tests (/api/v1/legal-pages)', () 
       const firstItem = items[firstIdx];
       assert.equal(firstItem.slug, publishedFirst.slug);
       assert.equal(firstItem.title, publishedFirst.title);
-      assert.equal(firstItem.summary, 'How Japaika handles customer data.');
+      assert.equal(firstItem.summary, 'How AstroUpaay handles customer data.');
       assert.deepEqual(firstItem.seo, {
-        title: 'Privacy Policy | Japaika',
+        title: 'Privacy Policy | AstroUpaay',
         description: 'Read our privacy practices.',
       });
       assert.equal(Object.hasOwn(firstItem, 'content'), false);

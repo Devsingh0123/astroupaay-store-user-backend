@@ -120,7 +120,7 @@ describe('razorpay.service unit tests (official Razorpay SDK)', () => {
           createRazorpayOrder({
             amountMinor: 50,
             currency: 'INR',
-            receipt: 'JPK-TEST-1',
+            receipt: 'AUP-TEST-1',
           }),
         (err) => err.statusCode === 400 && err.code === 'INVALID_PAYMENT_AMOUNT'
       );
@@ -129,8 +129,8 @@ describe('razorpay.service unit tests (official Razorpay SDK)', () => {
       const created = await createRazorpayOrder({
         amountMinor: 1620000,
         currency: 'inr',
-        receipt: 'JPK-20261127-ABC123',
-        notes: { orderNumber: 'JPK-20261127-ABC123' },
+        receipt: 'AUP-20261127-ABC123',
+        notes: { orderNumber: 'AUP-20261127-ABC123' },
       });
       assert.equal(created.keyId, testKeyId);
       assert.equal(created.razorpayOrderId, 'order_sdk_mock_001');
@@ -150,7 +150,7 @@ describe('razorpay.service unit tests (official Razorpay SDK)', () => {
           createRazorpayOrder({
             amountMinor: 5000,
             currency: 'USD',
-            receipt: 'JPK-TEST-2',
+            receipt: 'AUP-TEST-2',
           }),
         (err) =>
           err.statusCode === 502 &&
@@ -167,7 +167,7 @@ describe('razorpay.service unit tests (official Razorpay SDK)', () => {
           createRazorpayOrder({
             amountMinor: 5000,
             currency: 'INR',
-            receipt: 'JPK-TEST-3',
+            receipt: 'AUP-TEST-3',
           }),
         (err) => err.statusCode === 502 && err.code === 'PAYMENT_GATEWAY_UNAVAILABLE'
       );

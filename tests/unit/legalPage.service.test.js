@@ -55,8 +55,8 @@ describe('LegalPage model & customer legal page service helpers', () => {
       content: '<p>Safe content here.</p><script>bad()</script>',
       status: 'published',
       sortOrder: 2,
-      seoTitle: 'Terms | Japaika',
-      seoDescription: 'Read Japaika terms.',
+      seoTitle: 'Terms | AstroUpaay',
+      seoDescription: 'Read AstroUpaay terms.',
       publishedAt: '2026-12-01T07:00:00.000Z',
       createdByAdminId: '11111111-1111-4111-8111-111111111111',
       updatedByAdminId: '22222222-2222-4222-8222-222222222222',
@@ -81,8 +81,8 @@ describe('LegalPage model & customer legal page service helpers', () => {
     assert.equal(Object.hasOwn(summary, 'createdByAdminId'), false);
     assert.equal(Object.hasOwn(summary, 'updatedByAdminId'), false);
     assert.deepEqual(summary.seo, {
-      title: 'Terms | Japaika',
-      description: 'Read Japaika terms.',
+      title: 'Terms | AstroUpaay',
+      description: 'Read AstroUpaay terms.',
     });
 
     const detail = serializeLegalPageDetail(row);

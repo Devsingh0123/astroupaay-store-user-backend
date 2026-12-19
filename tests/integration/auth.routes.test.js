@@ -29,7 +29,7 @@ describe('Customer Auth API integration tests (/api/v1)', () => {
   let emailMock;
 
   const makeTestEmail = (label) => {
-    const email = `test.${label}.${crypto.randomUUID()}@japaika-test.local`;
+    const email = `test.${label}.${crypto.randomUUID()}@astroupaay-test.local`;
     testEmails.add(email);
     return email;
   };
@@ -177,9 +177,9 @@ describe('Customer Auth API integration tests (/api/v1)', () => {
       assert.match(verifyRes.body.data.user.id, UUID_V4_REGEX);
 
       const cookies = extractCookies(verifyRes.headers['set-cookie']);
-      assert.match(cookies.japaika_user_access.raw, /HttpOnly/i);
-      assert.match(cookies.japaika_user_access.raw, /SameSite=Lax/i);
-      assert.match(cookies.japaika_user_refresh.raw, /Path=\/api\/v1\/auth/i);
+      assert.match(cookies.astroupaay_user_access.raw, /HttpOnly/i);
+      assert.match(cookies.astroupaay_user_access.raw, /SameSite=Lax/i);
+      assert.match(cookies.astroupaay_user_refresh.raw, /Path=\/api\/v1\/auth/i);
 
       // Single-use OTP replay rejected
       const replayRes = await request(app).post('/api/v1/auth/verify-otp').send({ email, otp });
@@ -189,14 +189,14 @@ describe('Customer Auth API integration tests (/api/v1)', () => {
       // /me succeeds with access cookie and rejects missing or refresh cookie
       const meRes = await request(app)
         .get('/api/v1/auth/me')
-        .set('Cookie', `japaika_user_access=${cookies.japaika_user_access.value}`);
+        .set('Cookie', `astroupaay_user_access=${cookies.astroupaay_user_access.value}`);
       assert.equal(meRes.status, 200);
       assert.equal(meRes.body.data.user.id, verifyRes.body.data.user.id);
 
       assert.equal((await request(app).get('/api/v1/auth/me')).status, 401);
       const wrongCookie = await request(app)
         .get('/api/v1/auth/me')
-        .set('Cookie', `japaika_user_access=${cookies.japaika_user_refresh.value}`);
+        .set('Cookie', `astroupaay_user_access=${cookies.astroupaay_user_refresh.value}`);
       assert.equal(wrongCookie.status, 401);
     });
 
@@ -273,25 +273,25 @@ describe('Customer Auth API integration tests (/api/v1)', () => {
         .post('/api/v1/auth/verify-otp')
         .send({ email, otp: sentEmails[0].otp });
 
-      const token1 = extractCookies(loginRes.headers['set-cookie']).japaika_user_refresh.value;
+      const token1 = extractCookies(loginRes.headers['set-cookie']).astroupaay_user_refresh.value;
 
       const refreshRes = await request(app)
         .post('/api/v1/auth/refresh')
-        .set('Cookie', `japaika_user_refresh=${token1}`);
+        .set('Cookie', `astroupaay_user_refresh=${token1}`);
       assert.equal(refreshRes.status, 200);
-      const token2 = extractCookies(refreshRes.headers['set-cookie']).japaika_user_refresh.value;
+      const token2 = extractCookies(refreshRes.headers['set-cookie']).astroupaay_user_refresh.value;
       assert.notEqual(token2, token1);
 
       // Reusing token1 revokes entire family
       const reuseRes = await request(app)
         .post('/api/v1/auth/refresh')
-        .set('Cookie', `japaika_user_refresh=${token1}`);
+        .set('Cookie', `astroupaay_user_refresh=${token1}`);
       assert.equal(reuseRes.status, 401);
       assert.equal(reuseRes.body.error.code, 'REFRESH_TOKEN_REUSE_DETECTED');
 
       const afterCompromise = await request(app)
         .post('/api/v1/auth/refresh')
-        .set('Cookie', `japaika_user_refresh=${token2}`);
+        .set('Cookie', `astroupaay_user_refresh=${token2}`);
       assert.equal(afterCompromise.status, 401);
     });
 
@@ -318,7 +318,7 @@ describe('Customer Auth API integration tests (/api/v1)', () => {
         (
           await request(app)
             .post('/api/v1/auth/logout')
-            .set('Cookie', `japaika_user_refresh=${cookies1.japaika_user_refresh.value}`)
+            .set('Cookie', `astroupaay_user_refresh=${cookies1.astroupaay_user_refresh.value}`)
         ).status,
         200
       );
@@ -326,7 +326,7 @@ describe('Customer Auth API integration tests (/api/v1)', () => {
         (
           await request(app)
             .post('/api/v1/auth/refresh')
-            .set('Cookie', `japaika_user_refresh=${cookies1.japaika_user_refresh.value}`)
+            .set('Cookie', `astroupaay_user_refresh=${cookies1.astroupaay_user_refresh.value}`)
         ).status,
         401
       );
@@ -336,7 +336,7 @@ describe('Customer Auth API integration tests (/api/v1)', () => {
         (
           await request(app)
             .post('/api/v1/auth/logout-all')
-            .set('Cookie', `japaika_user_access=${cookies2.japaika_user_access.value}`)
+            .set('Cookie', `astroupaay_user_access=${cookies2.astroupaay_user_access.value}`)
         ).status,
         200
       );
@@ -344,7 +344,7 @@ describe('Customer Auth API integration tests (/api/v1)', () => {
         (
           await request(app)
             .post('/api/v1/auth/refresh')
-            .set('Cookie', `japaika_user_refresh=${cookies2.japaika_user_refresh.value}`)
+            .set('Cookie', `astroupaay_user_refresh=${cookies2.astroupaay_user_refresh.value}`)
         ).status,
         401
       );
@@ -373,14 +373,14 @@ describe('Customer Auth API integration tests (/api/v1)', () => {
 
       const meRes = await request(app)
         .get('/api/v1/auth/me')
-        .set('Cookie', `japaika_user_access=${cookies.japaika_user_access.value}`);
+        .set('Cookie', `astroupaay_user_access=${cookies.astroupaay_user_access.value}`);
       assert.equal(meRes.status, 403);
       assert.equal(meRes.body.error.code, 'ACCOUNT_SUSPENDED');
       assert.equal(meRes.body.error.message.includes('chargebacks'), false);
 
       const refreshRes = await request(app)
         .post('/api/v1/auth/refresh')
-        .set('Cookie', `japaika_user_refresh=${cookies.japaika_user_refresh.value}`);
+        .set('Cookie', `astroupaay_user_refresh=${cookies.astroupaay_user_refresh.value}`);
       assert.equal(refreshRes.status, 403);
       assert.equal(refreshRes.body.error.code, 'ACCOUNT_SUSPENDED');
       assert.equal(refreshRes.body.error.message.includes('chargebacks'), false);
@@ -452,7 +452,7 @@ describe('Customer Auth API integration tests (/api/v1)', () => {
 
       const oldRefreshAfterUnblock = await request(app)
         .post('/api/v1/auth/refresh')
-        .set('Cookie', `japaika_user_refresh=${cookies.japaika_user_refresh.value}`);
+        .set('Cookie', `astroupaay_user_refresh=${cookies.astroupaay_user_refresh.value}`);
       assert.equal(oldRefreshAfterUnblock.status, 401);
 
       const afterUnblockOtpReq = await request(app)

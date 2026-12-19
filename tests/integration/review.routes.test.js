@@ -74,11 +74,11 @@ describe('Ratings & Reviews API integration tests (/api/v1/products/:slug/review
     mediaService.uploadReviewImageBuffer = async (buffer, { folder } = {}) => {
       uploadCounter += 1;
       assert.ok(Buffer.isBuffer(buffer) && buffer.length > 0);
-      assert.equal(folder, 'japaika-ecom/reviews');
+      assert.equal(folder, 'astroupaay-ecom/reviews');
       if (failOnUploadCall !== null && uploadCounter === failOnUploadCall) {
         throw new AppError(502, 'IMAGE_UPLOAD_FAILED', 'Simulated upload failure');
       }
-      const imagePublicId = `japaika-ecom/reviews/test-${runTag}-${uploadCounter}`;
+      const imagePublicId = `astroupaay-ecom/reviews/test-${runTag}-${uploadCounter}`;
       const imageUrl = `https://res.cloudinary.com/demo/image/upload/${imagePublicId}.webp`;
       uploadedPublicIds.push(imagePublicId);
       return { imageUrl, imagePublicId };
@@ -197,7 +197,7 @@ describe('Ratings & Reviews API integration tests (/api/v1/products/:slug/review
 
     // Delivered US order for deliveredBuyer buying variantA2 of productA
     deliveredOrderUs = await Order.create({
-      orderNumber: `JPK-20261208-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
+      orderNumber: `AUP-20261208-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
       userId: deliveredBuyer.id,
       country: 'US',
       currency: 'USD',
@@ -242,7 +242,7 @@ describe('Ratings & Reviews API integration tests (/api/v1/products/:slug/review
 
     // Shipped (NOT delivered) IN order for pendingOrderBuyer on productA -> must NOT be eligible
     const shippedOrderIn = await Order.create({
-      orderNumber: `JPK-20261208-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
+      orderNumber: `AUP-20261208-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
       userId: pendingOrderBuyer.id,
       country: 'IN',
       currency: 'INR',
@@ -297,8 +297,8 @@ describe('Ratings & Reviews API integration tests (/api/v1/products/:slug/review
         comment: 'Purchased directly from the showroom and received full IGI certification.',
         images: [
           {
-            url: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/reviews/meera-1.webp',
-            publicId: 'japaika-ecom/reviews/meera-1',
+            url: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/reviews/meera-1.webp',
+            publicId: 'astroupaay-ecom/reviews/meera-1',
             altText: 'Certified stone',
           },
         ],
@@ -514,13 +514,13 @@ describe('Ratings & Reviews API integration tests (/api/v1/products/:slug/review
     assert.equal(created.reviewerLocation, 'San Francisco, US');
     assert.equal(created.images.length, 2);
     assert.equal(created.images[0].publicId, undefined);
-    assert.match(created.images[0].url, /^https:\/\/res\.cloudinary\.com\/demo\/image\/upload\/japaika-ecom\/reviews\//);
+    assert.match(created.images[0].url, /^https:\/\/res\.cloudinary\.com\/demo\/image\/upload\/astroupaay-ecom\/reviews\//);
 
     // Verify publicId is persisted in MySQL for cleanup while hidden from API responses
     const dbCreatedReview = await Review.findByPk(customerReviewId);
     const storedCreatedImages = extractStoredReviewImages(dbCreatedReview.images);
     assert.equal(storedCreatedImages.length, 2);
-    assert.match(storedCreatedImages[0].publicId, /^japaika-ecom\/reviews\//);
+    assert.match(storedCreatedImages[0].publicId, /^astroupaay-ecom\/reviews\//);
 
     // Duplicate review for the same product -> 409 REVIEW_ALREADY_EXISTS & 0 extra uploads
     const uploadsBeforeDup = uploadedPublicIds.length;
@@ -548,7 +548,7 @@ describe('Ratings & Reviews API integration tests (/api/v1/products/:slug/review
     const meeraReview = publicBeforeApproval.body.data.items.find((r) => r.reviewerName === 'Meera Iyer');
     assert.deepEqual(meeraReview.images, [
       {
-        url: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/reviews/meera-1.webp',
+        url: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/reviews/meera-1.webp',
         altText: 'Certified stone',
       },
     ]);

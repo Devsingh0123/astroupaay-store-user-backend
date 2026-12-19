@@ -4,7 +4,7 @@ import { hasValidImageSignature } from '../../middlewares/upload.middleware.js';
 import {
   ALLOWED_CLOUDINARY_PREFIX,
   CLOUDINARY_FOLDERS,
-  isSafeJapaikaEcomPublicId,
+  isSafeAstroUpaayEcomPublicId,
   uploadReviewImageBuffer,
   deleteImageByPublicId,
 } from '../../services/media.service.js';
@@ -28,15 +28,15 @@ describe('upload.middleware & media.service unit tests', () => {
     assert.equal(hasValidImageSignature(null), false);
   });
 
-  it('enforces japaika-ecom/ namespace isolation and config guards in media.service', async () => {
-    assert.equal(ALLOWED_CLOUDINARY_PREFIX, 'japaika-ecom/');
-    assert.equal(CLOUDINARY_FOLDERS.REVIEWS, 'japaika-ecom/reviews');
+  it('enforces astroupaay-ecom/ namespace isolation and config guards in media.service', async () => {
+    assert.equal(ALLOWED_CLOUDINARY_PREFIX, 'astroupaay-ecom/');
+    assert.equal(CLOUDINARY_FOLDERS.REVIEWS, 'astroupaay-ecom/reviews');
 
-    assert.equal(isSafeJapaikaEcomPublicId('japaika-ecom/reviews/photo-1'), true);
-    assert.equal(isSafeJapaikaEcomPublicId('legacy-site/photo-1'), false);
-    assert.equal(isSafeJapaikaEcomPublicId('../japaika-ecom/reviews/photo-1'), false);
-    assert.equal(isSafeJapaikaEcomPublicId(''), false);
-    assert.equal(isSafeJapaikaEcomPublicId(null), false);
+    assert.equal(isSafeAstroUpaayEcomPublicId('astroupaay-ecom/reviews/photo-1'), true);
+    assert.equal(isSafeAstroUpaayEcomPublicId('legacy-site/photo-1'), false);
+    assert.equal(isSafeAstroUpaayEcomPublicId('../astroupaay-ecom/reviews/photo-1'), false);
+    assert.equal(isSafeAstroUpaayEcomPublicId(''), false);
+    assert.equal(isSafeAstroUpaayEcomPublicId(null), false);
 
     const protectedResult = await deleteImageByPublicId('legacy-site/hero-banner');
     assert.deepEqual(protectedResult, { deleted: false, reason: 'PROTECTED_EXTERNAL_ASSET' });

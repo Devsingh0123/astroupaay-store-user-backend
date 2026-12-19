@@ -57,13 +57,13 @@ describe('Review model & review service helpers', () => {
   it('retains only existing review images with preserved publicId, rejects external URLs, and strips publicId on serialization', () => {
     const existing = extractStoredReviewImages([
       {
-        url: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/reviews/1.webp',
-        publicId: 'japaika-ecom/reviews/1',
+        url: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/reviews/1.webp',
+        publicId: 'astroupaay-ecom/reviews/1',
         altText: 'Original alt',
       },
       {
-        url: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/reviews/2.webp',
-        publicId: 'japaika-ecom/reviews/2',
+        url: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/reviews/2.webp',
+        publicId: 'astroupaay-ecom/reviews/2',
         altText: null,
       },
     ]);
@@ -75,19 +75,19 @@ describe('Review model & review service helpers', () => {
 
     const retained = resolveRetainedCustomerImages(existing, [
       {
-        url: ' https://res.cloudinary.com/demo/image/upload/japaika-ecom/reviews/1.webp ',
+        url: ' https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/reviews/1.webp ',
         altText: '  Updated alt  ',
       },
       {
-        url: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/reviews/1.webp',
+        url: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/reviews/1.webp',
         altText: 'Duplicate ignored',
       },
     ]);
 
     assert.deepEqual(retained, [
       {
-        url: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/reviews/1.webp',
-        publicId: 'japaika-ecom/reviews/1',
+        url: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/reviews/1.webp',
+        publicId: 'astroupaay-ecom/reviews/1',
         altText: 'Updated alt',
       },
     ]);
@@ -102,7 +102,7 @@ describe('Review model & review service helpers', () => {
     );
 
     const tooMany = Array.from({ length: MAX_REVIEW_IMAGES + 1 }, () => ({
-      url: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/reviews/1.webp',
+      url: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/reviews/1.webp',
     }));
     assert.throws(
       () => resolveRetainedCustomerImages(existing, tooMany),
@@ -111,15 +111,15 @@ describe('Review model & review service helpers', () => {
 
     const serialized = serializeReviewImages([
       {
-        url: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/reviews/admin-1.webp',
-        publicId: 'japaika-ecom/reviews/admin-1',
+        url: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/reviews/admin-1.webp',
+        publicId: 'astroupaay-ecom/reviews/admin-1',
         altText: 'Packaging',
       },
       { url: 'http://blocked.example.com/bad.jpg' },
     ]);
     assert.deepEqual(serialized, [
       {
-        url: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/reviews/admin-1.webp',
+        url: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/reviews/admin-1.webp',
         altText: 'Packaging',
       },
     ]);
@@ -145,7 +145,7 @@ describe('Review model & review service helpers', () => {
       rating: 5,
       title: 'Authentic Rudraksha',
       comment: 'Excellent packaging and certification included.',
-      images: [{ url: 'https://cdn.example.com/rev.webp', publicId: 'japaika-ecom/reviews/rev', altText: 'Box' }],
+      images: [{ url: 'https://cdn.example.com/rev.webp', publicId: 'astroupaay-ecom/reviews/rev', altText: 'Box' }],
       isVerifiedPurchase: true,
       status: 'approved',
       moderationNote: 'Internal moderator note',

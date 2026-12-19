@@ -136,14 +136,14 @@ describe('internalAuth.middleware & strict env config unit tests', () => {
       getDatabaseConfig({
         DB_HOST: '127.0.0.1',
         DB_PORT: '3306',
-        DB_NAME: 'japaika_ecommerce',
+        DB_NAME: 'astroupaay_ecom',
         DB_USER: 'root',
         DB_PASSWORD: 'secret',
       }),
       {
         host: '127.0.0.1',
         port: 3306,
-        name: 'japaika_ecommerce',
+        name: 'astroupaay_ecom',
         user: 'root',
         password: 'secret',
       }
@@ -151,7 +151,7 @@ describe('internalAuth.middleware & strict env config unit tests', () => {
 
     assert.throws(() => getCorsOrigin({ USER_FRONTEND_URL: '' }), /must be explicitly configured/);
     assert.throws(
-      () => getCorsOrigin({ USER_FRONTEND_URL: 'https://japaika.com/shop' }),
+      () => getCorsOrigin({ USER_FRONTEND_URL: 'https://astroupaay.com/shop' }),
       /without path, query, or hash/
     );
     assert.equal(
@@ -165,8 +165,8 @@ describe('internalAuth.middleware & strict env config unit tests', () => {
     assert.throws(() => getTrustProxy({ TRUST_PROXY: '-1' }), /non-negative integer/);
 
     assert.equal(getCookieDomain({ COOKIE_DOMAIN: '' }), undefined);
-    assert.equal(getCookieDomain({ COOKIE_DOMAIN: '.japaika.com' }), '.japaika.com');
-    assert.throws(() => getCookieDomain({ COOKIE_DOMAIN: 'https://japaika.com' }), /without protocol/);
+    assert.equal(getCookieDomain({ COOKIE_DOMAIN: '.astroupaay.com' }), '.astroupaay.com');
+    assert.throws(() => getCookieDomain({ COOKIE_DOMAIN: 'https://astroupaay.com' }), /without protocol/);
 
     assert.throws(() => getServerConfig({ NODE_ENV: 'development', PORT: '' }), /PORT must be explicitly configured/);
     assert.throws(() => getServerConfig({ NODE_ENV: 'staging', PORT: '5000' }), /NODE_ENV must be one of/);

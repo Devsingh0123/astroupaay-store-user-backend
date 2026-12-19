@@ -2,10 +2,10 @@ import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import { AppError } from '../utils/http.js';
 
-export const ACCESS_COOKIE_NAME = 'japaika_user_access';
-export const REFRESH_COOKIE_NAME = 'japaika_user_refresh';
-export const JWT_ISSUER = 'japaika-user-backend';
-export const JWT_AUDIENCE = 'japaika-user';
+export const ACCESS_COOKIE_NAME = 'astroupaay_user_access';
+export const REFRESH_COOKIE_NAME = 'astroupaay_user_refresh';
+export const JWT_ISSUER = 'astroupaay-user-backend';
+export const JWT_AUDIENCE = 'astroupaay-user';
 export const ACCESS_TOKEN_TTL = '15m';
 export const REFRESH_TOKEN_TTL = '30d';
 

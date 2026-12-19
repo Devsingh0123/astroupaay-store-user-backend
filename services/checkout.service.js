@@ -49,7 +49,7 @@ export function generateOrderNumber(now = new Date()) {
   const mm = String(now.getUTCMonth() + 1).padStart(2, '0');
   const dd = String(now.getUTCDate()).padStart(2, '0');
   const randomSuffix = crypto.randomBytes(3).toString('hex').toUpperCase();
-  return `JPK-${yyyy}${mm}${dd}-${randomSuffix}`;
+  return `AUP-${yyyy}${mm}${dd}-${randomSuffix}`;
 }
 
 export function calculateEmbeddedTaxMinor(taxableAmountMinor, taxRate) {

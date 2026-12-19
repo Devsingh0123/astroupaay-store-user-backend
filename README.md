@@ -1,6 +1,6 @@
-# Japaika User Backend (`user-backend/`)
+# AstroUpaay Store User Backend (`user-backend/`)
 
-Customer-facing REST API for the standalone Japaika E-commerce platform, built with **Node.js (ES Modules)**, **Express 5**, **MySQL**, and **Sequelize ORM**.
+Customer-facing REST API for the standalone AstroUpaay Store platform, built with **Node.js (ES Modules)**, **Express 5**, **MySQL**, and **Sequelize ORM**.
 
 `user-backend/` is also the **designated owner of all shared MySQL migrations** (`migrations/`) via `sequelize-cli`.
 

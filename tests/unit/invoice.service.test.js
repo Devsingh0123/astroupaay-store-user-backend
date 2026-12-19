@@ -38,14 +38,14 @@ describe('invoice.service unit tests', () => {
   });
 
   it('sanitizes independent sequential invoice numbers into safe PDF filenames', () => {
-    assert.equal(sanitizeInvoiceFilename('JPK/26-27/00001'), 'JPK-26-27-00001.pdf');
-    assert.equal(sanitizeInvoiceFilename('JPK/27-28/00142'), 'JPK-27-28-00142.pdf');
+    assert.equal(sanitizeInvoiceFilename('AUP/26-27/00001'), 'AUP-26-27-00001.pdf');
+    assert.equal(sanitizeInvoiceFilename('AUP/27-28/00142'), 'AUP-27-28-00142.pdf');
   });
 
   it('builds an IN intra-state GST Tax Invoice with CGST/SGST split, proportional coupon discount, and HSN summary', async () => {
     const order = {
-      orderNumber: 'JPK-20261127-AA11BB',
-      invoiceNumber: 'JPK/26-27/00001',
+      orderNumber: 'AUP-20261127-AA11BB',
+      invoiceNumber: 'AUP/26-27/00001',
       invoiceIssuedAt: new Date('2026-11-27T10:15:00.000Z'),
       created_at: new Date('2026-11-27T10:10:00.000Z'),
       status: 'confirmed',
@@ -104,20 +104,20 @@ describe('invoice.service unit tests', () => {
     };
 
     const seller = {
-      legalName: 'Japaika Spiritual Pvt Ltd',
+      legalName: 'AstroUpaay Spiritual Pvt Ltd',
       gstin: '29ABCDE1234F1Z5',
       addressLine1: '100 MG Road',
       city: 'Bengaluru',
       state: 'Karnataka',
       postalCode: '560001',
       country: 'IN',
-      email: 'support@japaika.com',
+      email: 'support@astroupaay.com',
       phone: '+918012345678',
     };
 
     const invoice = buildInvoiceData(order, seller);
 
-    assert.equal(invoice.invoiceNumber, 'JPK/26-27/00001');
+    assert.equal(invoice.invoiceNumber, 'AUP/26-27/00001');
     assert.notEqual(invoice.invoiceNumber, invoice.orderNumber);
     assert.equal(invoice.invoiceType, 'TAX_INVOICE');
     assert.equal(invoice.taxRegime, 'gst_intra_state');
@@ -141,8 +141,8 @@ describe('invoice.service unit tests', () => {
 
   it('builds an IN inter-state IGST invoice and a US zero-rated Export Invoice + PDF', async () => {
     const interStateOrder = {
-      orderNumber: 'JPK-20261127-CC22DD',
-      invoiceNumber: 'JPK/26-27/00002',
+      orderNumber: 'AUP-20261127-CC22DD',
+      invoiceNumber: 'AUP/26-27/00002',
       status: 'confirmed',
       country: 'IN',
       currency: 'INR',
@@ -172,7 +172,7 @@ describe('invoice.service unit tests', () => {
     };
 
     const interInvoice = buildInvoiceData(interStateOrder, {
-      legalName: 'Japaika',
+      legalName: 'AstroUpaay',
       gstin: null,
       state: 'Karnataka',
       country: 'IN',
@@ -184,8 +184,8 @@ describe('invoice.service unit tests', () => {
     assert.equal(interInvoice.totals.sgstAmount, '0.00');
 
     const usOrder = {
-      orderNumber: 'JPK-20261127-EE33FF',
-      invoiceNumber: 'JPK/26-27/00003',
+      orderNumber: 'AUP-20261127-EE33FF',
+      invoiceNumber: 'AUP/26-27/00003',
       status: 'confirmed',
       country: 'US',
       currency: 'USD',
@@ -234,8 +234,8 @@ describe('invoice.service unit tests', () => {
 
     const usTaxedOrder = {
       ...usOrder,
-      orderNumber: 'JPK-20261127-GG44HH',
-      invoiceNumber: 'JPK/26-27/00004',
+      orderNumber: 'AUP-20261127-GG44HH',
+      invoiceNumber: 'AUP/26-27/00004',
       taxAmount: '5.93',
       items: [
         {
@@ -270,8 +270,8 @@ describe('invoice.service unit tests', () => {
     // Mixed-label non-IN order falls back to generic order-level 'Tax' while preserving item-level labels
     const mixedLabelOrder = {
       ...usTaxedOrder,
-      orderNumber: 'JPK-20261127-HH55II',
-      invoiceNumber: 'JPK/26-27/00005',
+      orderNumber: 'AUP-20261127-HH55II',
+      invoiceNumber: 'AUP/26-27/00005',
       subtotalAmount: '100.00',
       taxAmount: '8.72',
       grandTotalAmount: '115.00',
@@ -349,7 +349,7 @@ describe('invoice.service unit tests', () => {
 
   it('renders Swiss Minimal PDFs for inter-state IGST, refunded/cancelled, COD, missing assets, and multi-page orders', async () => {
     const baseSeller = {
-      legalName: 'Japaika Wellness Pvt. Ltd.',
+      legalName: 'AstroUpaay Wellness Pvt. Ltd.',
       gstin: '08AABCJ1234F1Z5',
       pan: 'AABCJ1234F',
       addressLine1: '104 Heritage Tower',
@@ -358,7 +358,7 @@ describe('invoice.service unit tests', () => {
       state: 'Rajasthan',
       postalCode: '302003',
       country: 'IN',
-      email: 'billing@japaika.com',
+      email: 'billing@astroupaay.com',
       phone: null,
     };
 
@@ -367,8 +367,8 @@ describe('invoice.service unit tests', () => {
     // 1. Inter-state IGST with non-zero shipping & no coupon discount
     const igstInvoice = buildInvoiceData(
       {
-        orderNumber: 'JPK-20261218-IGST01',
-        invoiceNumber: 'JPK/26-27/00101',
+        orderNumber: 'AUP-20261218-IGST01',
+        invoiceNumber: 'AUP/26-27/00101',
         status: 'confirmed',
         country: 'IN',
         currency: 'INR',
@@ -415,8 +415,8 @@ describe('invoice.service unit tests', () => {
     // 2. Cancelled & refunded invoice + COD null payment ID
     const refundedInvoice = buildInvoiceData(
       {
-        orderNumber: 'JPK-20261218-RFND01',
-        invoiceNumber: 'JPK/26-27/00102',
+        orderNumber: 'AUP-20261218-RFND01',
+        invoiceNumber: 'AUP/26-27/00102',
         status: 'cancelled',
         country: 'IN',
         currency: 'INR',
@@ -446,8 +446,8 @@ describe('invoice.service unit tests', () => {
 
     const codInvoice = buildInvoiceData(
       {
-        orderNumber: 'JPK-20261218-COD001',
-        invoiceNumber: 'JPK/26-27/00103',
+        orderNumber: 'AUP-20261218-COD001',
+        invoiceNumber: 'AUP/26-27/00103',
         status: 'confirmed',
         country: 'IN',
         currency: 'INR',
@@ -480,7 +480,7 @@ describe('invoice.service unit tests', () => {
     );
     // Missing assets directory must degrade gracefully without throwing
     const codNoAssetsPdf = await renderInvoicePdfBuffer(codInvoice, {
-      assetsDir: '/nonexistent-japaika-invoice-assets',
+      assetsDir: '/nonexistent-astroupaay-invoice-assets',
     });
     assert.equal(codNoAssetsPdf.subarray(0, 5).toString('ascii'), '%PDF-');
     assert.equal(countPdfPages(codNoAssetsPdf), 1);
@@ -489,7 +489,7 @@ describe('invoice.service unit tests', () => {
     const manyItems = Array.from({ length: 22 }, (_, i) => ({
       productName: `Certified Natural Gemstone Item #${i + 1}`,
       variantTitle: `Variant ${i + 1} · Unheated`,
-      sku: `JPK-GEM-${String(i + 1).padStart(3, '0')}`,
+      sku: `AUP-GEM-${String(i + 1).padStart(3, '0')}`,
       hsnCode: i % 2 === 0 ? '7103' : '7117',
       taxLabel: 'GST',
       taxRate: i % 2 === 0 ? '3.00' : '5.00',
@@ -502,8 +502,8 @@ describe('invoice.service unit tests', () => {
 
     const multiPageInvoice = buildInvoiceData(
       {
-        orderNumber: 'JPK-20261218-MULTI1',
-        invoiceNumber: 'JPK/26-27/00104',
+        orderNumber: 'AUP-20261218-MULTI1',
+        invoiceNumber: 'AUP/26-27/00104',
         status: 'confirmed',
         country: 'IN',
         currency: 'INR',

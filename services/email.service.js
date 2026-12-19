@@ -46,9 +46,9 @@ function getSmtpTransporter(smtp) {
 }
 
 function buildOtpEmail({ otp, expiresInMinutes }) {
-  const subject = `${otp} is your Japaika verification code`;
+  const subject = `${otp} is your AstroUpaay verification code`;
   const text = [
-    `Your Japaika verification code is: ${otp}`,
+    `Your AstroUpaay verification code is: ${otp}`,
     '',
     `This code expires in ${expiresInMinutes} minutes and can only be used once.`,
     'If you did not request this code, you can safely ignore this email.',
@@ -56,8 +56,8 @@ function buildOtpEmail({ otp, expiresInMinutes }) {
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; color: #1f2937;">
-      <h2 style="margin: 0 0 12px; font-size: 20px; color: #111827;">Japaika Verification Code</h2>
-      <p style="margin: 0 0 16px; font-size: 15px;">Use the verification code below to sign in to your Japaika account:</p>
+      <h2 style="margin: 0 0 12px; font-size: 20px; color: #111827;">AstroUpaay Verification Code</h2>
+      <p style="margin: 0 0 16px; font-size: 15px;">Use the verification code below to sign in to your AstroUpaay account:</p>
       <div style="margin: 20px 0; padding: 16px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; text-align: center; font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #111827;">
         ${otp}
       </div>
@@ -95,9 +95,9 @@ const emailService = {
   async sendOrderConfirmationEmail({ to, order }) {
     const config = getEmailConfig();
     const grandTotal = order.pricing?.grandTotalAmount ?? order.grandTotalAmount ?? '0.00';
-    const subject = `Order Confirmed: ${order.orderNumber} — Japaika`;
+    const subject = `Order Confirmed: ${order.orderNumber} — AstroUpaay`;
     const text = [
-      `Thank you for your order with Japaika!`,
+      `Thank you for your order with AstroUpaay!`,
       `Order Number: ${order.orderNumber}`,
       `Amount Paid: ${order.currency} ${grandTotal}`,
       `Status: ${order.status}`,
@@ -122,9 +122,9 @@ const emailService = {
   async sendOrderCancelledEmail({ to, order }) {
     const config = getEmailConfig();
     const cancellationReason = order.cancellation?.reason ?? order.cancellationReason;
-    const subject = `Order Cancelled: ${order.orderNumber} — Japaika`;
+    const subject = `Order Cancelled: ${order.orderNumber} — AstroUpaay`;
     const text = [
-      `Your Japaika order ${order.orderNumber} has been cancelled.`,
+      `Your AstroUpaay order ${order.orderNumber} has been cancelled.`,
       cancellationReason ? `Reason: ${cancellationReason}` : '',
       order.paymentStatus === 'refund_pending'
         ? 'Your refund has been queued for processing.'

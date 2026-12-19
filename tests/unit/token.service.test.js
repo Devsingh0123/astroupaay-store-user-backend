@@ -48,8 +48,8 @@ describe('token.service', () => {
     assert.equal(payload.email, user.email);
     assert.equal(payload.subType, 'customer');
     assert.equal(payload.tokenType, 'access');
-    assert.equal(payload.iss, 'japaika-user-backend');
-    assert.equal(payload.aud, 'japaika-user');
+    assert.equal(payload.iss, 'astroupaay-user-backend');
+    assert.equal(payload.aud, 'astroupaay-user');
   });
 
   it('rejects refresh tokens and foreign tokens when verifying access tokens', () => {
@@ -65,7 +65,7 @@ describe('token.service', () => {
     const adminLikeToken = jwt.sign(
       { sub: userId, subType: 'admin', tokenType: 'access' },
       'different_admin_secret_at_least_32_characters_long',
-      { issuer: 'japaika-admin-backend', audience: 'japaika-admin', expiresIn: '15m' }
+      { issuer: 'astroupaay-admin-backend', audience: 'astroupaay-admin', expiresIn: '15m' }
     );
     assert.throws(() => verifyAccessToken(adminLikeToken), { code: 'UNAUTHORIZED' });
   });
@@ -131,7 +131,7 @@ describe('environment safety checks', () => {
       NODE_ENV: 'production',
       SMTP_HOST: 'smtp.example.com',
       SMTP_PORT: '587',
-      EMAIL_FROM: 'Japaika <no-reply@japaika.com>',
+      EMAIL_FROM: 'AstroUpaay <support@astroupaay.com>',
     });
     assert.equal(smtp587.transport, 'smtp');
     assert.equal(smtp587.smtp.secure, false);
@@ -140,7 +140,7 @@ describe('environment safety checks', () => {
       NODE_ENV: 'production',
       SMTP_HOST: 'smtp.example.com',
       SMTP_PORT: '465',
-      EMAIL_FROM: 'Japaika <no-reply@japaika.com>',
+      EMAIL_FROM: 'AstroUpaay <support@astroupaay.com>',
     });
     assert.equal(smtp465.transport, 'smtp');
     assert.equal(smtp465.smtp.secure, true);

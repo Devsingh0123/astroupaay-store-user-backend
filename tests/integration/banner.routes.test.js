@@ -31,10 +31,10 @@ describe('Customer Homepage Banner API integration tests (/api/v1/banners)', () 
       title: title('Hero Primary'),
       subtitle: 'Lab-verified Vedic gemstones with transparent certification.',
       badgeText: 'Lab Certified',
-      imageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/banners/hero-1.webp',
-      imagePublicId: 'japaika-ecom/banners/hero-1',
-      mobileImageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/banners/hero-1-mobile.webp',
-      mobileImagePublicId: 'japaika-ecom/banners/hero-1-mobile',
+      imageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/banners/hero-1.webp',
+      imagePublicId: 'astroupaay-ecom/banners/hero-1',
+      mobileImageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/banners/hero-1-mobile.webp',
+      mobileImagePublicId: 'astroupaay-ecom/banners/hero-1-mobile',
       altText: 'Certified gemstones banner',
       ctaLabel: 'Explore Gemstones',
       ctaUrl: '/categories/gemstones',
@@ -49,11 +49,11 @@ describe('Customer Homepage Banner API integration tests (/api/v1/banners)', () 
       title: title('Hero Scheduled Active'),
       subtitle: 'Festive Rudraksha collection.',
       badgeText: 'Festive',
-      imageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/banners/hero-2.webp',
-      imagePublicId: 'japaika-ecom/banners/hero-2',
+      imageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/banners/hero-2.webp',
+      imagePublicId: 'astroupaay-ecom/banners/hero-2',
       altText: 'Rudraksha festive banner',
       ctaLabel: 'Shop Rudraksha',
-      ctaUrl: 'https://japaika.example.com/rudraksha',
+      ctaUrl: 'https://astroupaay.example.com/rudraksha',
       placement: 'homepage_hero',
       sortOrder: -40,
       isActive: true,
@@ -65,7 +65,7 @@ describe('Customer Homepage Banner API integration tests (/api/v1/banners)', () 
     // 3. Active hero banner with unsafe CTA URL (defense-in-depth neutralization)
     heroUnsafeUrl = await Banner.create({
       title: title('Hero Unsafe CTA'),
-      imageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/banners/hero-3.webp',
+      imageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/banners/hero-3.webp',
       ctaLabel: 'Click',
       ctaUrl: 'javascript:alert(1)',
       placement: 'homepage_hero',
@@ -78,8 +78,8 @@ describe('Customer Homepage Banner API integration tests (/api/v1/banners)', () 
     promoActive = await Banner.create({
       title: title('Promo Strip'),
       subtitle: 'Complimentary lab certificate with every natural gemstone.',
-      imageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/banners/promo-1.webp',
-      imagePublicId: 'japaika-ecom/banners/promo-1',
+      imageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/banners/promo-1.webp',
+      imagePublicId: 'astroupaay-ecom/banners/promo-1',
       ctaLabel: 'Learn More',
       ctaUrl: '/authenticity',
       placement: 'homepage_promo',
@@ -93,7 +93,7 @@ describe('Customer Homepage Banner API integration tests (/api/v1/banners)', () 
     // 5. Future scheduled banner (must be hidden)
     heroFuture = await Banner.create({
       title: title('Hero Future'),
-      imageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/banners/future.webp',
+      imageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/banners/future.webp',
       placement: 'homepage_hero',
       sortOrder: -60,
       isActive: true,
@@ -105,7 +105,7 @@ describe('Customer Homepage Banner API integration tests (/api/v1/banners)', () 
     // 6. Expired scheduled banner (must be hidden)
     heroExpired = await Banner.create({
       title: title('Hero Expired'),
-      imageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/banners/expired.webp',
+      imageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/banners/expired.webp',
       placement: 'homepage_hero',
       sortOrder: -60,
       isActive: true,
@@ -117,7 +117,7 @@ describe('Customer Homepage Banner API integration tests (/api/v1/banners)', () 
     // 7. Inactive banner (must be hidden)
     heroInactive = await Banner.create({
       title: title('Hero Inactive'),
-      imageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/banners/inactive.webp',
+      imageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/banners/inactive.webp',
       placement: 'homepage_hero',
       sortOrder: -60,
       isActive: false,
@@ -127,7 +127,7 @@ describe('Customer Homepage Banner API integration tests (/api/v1/banners)', () 
     // 8. Soft-deleted banner (must be hidden)
     heroSoftDeleted = await Banner.create({
       title: title('Hero Deleted'),
-      imageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/banners/deleted.webp',
+      imageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/banners/deleted.webp',
       placement: 'homepage_hero',
       sortOrder: -60,
       isActive: true,
@@ -180,8 +180,8 @@ describe('Customer Homepage Banner API integration tests (/api/v1/banners)', () 
       title: heroPrimary.title,
       subtitle: 'Lab-verified Vedic gemstones with transparent certification.',
       badgeText: 'Lab Certified',
-      imageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/banners/hero-1.webp',
-      mobileImageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/banners/hero-1-mobile.webp',
+      imageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/banners/hero-1.webp',
+      mobileImageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/banners/hero-1-mobile.webp',
       altText: 'Certified gemstones banner',
       ctaLabel: 'Explore Gemstones',
       ctaUrl: '/categories/gemstones',
@@ -197,7 +197,7 @@ describe('Customer Homepage Banner API integration tests (/api/v1/banners)', () 
     assert.equal(primary.deletedAt, undefined);
 
     const scheduled = testItems[1];
-    assert.equal(scheduled.ctaUrl, 'https://japaika.example.com/rudraksha');
+    assert.equal(scheduled.ctaUrl, 'https://astroupaay.example.com/rudraksha');
 
     const unsafe = testItems[2];
     assert.equal(unsafe.ctaUrl, null);

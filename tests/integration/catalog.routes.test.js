@@ -41,10 +41,10 @@ describe('Customer Catalog API integration tests (/api/v1/categories & /api/v1/p
       name: `Gemstones ${runTag}`,
       slug: slug('gemstones'),
       description: 'Natural certified gemstones',
-      mobileImageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/categories/gem-mobile.jpg',
-      mobileImagePublicId: 'japaika-ecom/categories/gem-mobile',
-      desktopImageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/categories/gem-desktop.jpg',
-      desktopImagePublicId: 'japaika-ecom/categories/gem-desktop',
+      mobileImageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/categories/gem-mobile.jpg',
+      mobileImagePublicId: 'astroupaay-ecom/categories/gem-mobile',
+      desktopImageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/categories/gem-desktop.jpg',
+      desktopImagePublicId: 'astroupaay-ecom/categories/gem-desktop',
       isActive: true,
       sortOrder: 1,
       seoTitle: 'Buy Natural Gemstones',
@@ -66,8 +66,8 @@ describe('Customer Catalog API integration tests (/api/v1/categories & /api/v1/p
       name: `Yellow Sapphire ${runTag}`,
       slug: slug('yellow-sapphire'),
       description: 'Ceylon Pukhraj stones',
-      mobileImageUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/categories/sapphire-mobile.jpg',
-      mobileImagePublicId: 'japaika-ecom/categories/sapphire-mobile',
+      mobileImageUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/categories/sapphire-mobile.jpg',
+      mobileImagePublicId: 'astroupaay-ecom/categories/sapphire-mobile',
       isActive: true,
       sortOrder: 1,
       seoTitle: 'Yellow Sapphire (Pukhraj)',
@@ -136,8 +136,8 @@ describe('Customer Catalog API integration tests (/api/v1/categories & /api/v1/p
         US: { label: 'Sales Tax', rate: 8.25 },
       },
       hsnCode: '7103',
-      certificateUrl: 'https://res.cloudinary.com/demo/raw/upload/japaika-ecom/certificates/pukhraj.pdf',
-      certificatePublicId: 'japaika-ecom/certificates/pukhraj',
+      certificateUrl: 'https://res.cloudinary.com/demo/raw/upload/astroupaay-ecom/certificates/pukhraj.pdf',
+      certificatePublicId: 'astroupaay-ecom/certificates/pukhraj',
       certificateResourceType: 'raw',
       certificateLabel: 'IGI Lab Certified',
       weightGrams: 50,
@@ -206,8 +206,8 @@ describe('Customer Catalog API integration tests (/api/v1/categories & /api/v1/p
       {
         productId: activeVariantProduct.id,
         mediaType: 'image',
-        mediaUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/products/pukhraj-1.webp',
-        mediaPublicId: 'japaika-ecom/products/pukhraj-1',
+        mediaUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/products/pukhraj-1.webp',
+        mediaPublicId: 'astroupaay-ecom/products/pukhraj-1',
         mimeType: 'image/webp',
         altText: 'Ceylon Yellow Sapphire front view',
         isPrimary: true,
@@ -216,9 +216,9 @@ describe('Customer Catalog API integration tests (/api/v1/categories & /api/v1/p
       {
         productId: activeVariantProduct.id,
         mediaType: 'video',
-        mediaUrl: 'https://res.cloudinary.com/demo/video/upload/japaika-ecom/products/pukhraj-360.mp4',
-        mediaPublicId: 'japaika-ecom/products/pukhraj-360',
-        thumbnailUrl: 'https://res.cloudinary.com/demo/video/upload/japaika-ecom/products/pukhraj-360.jpg',
+        mediaUrl: 'https://res.cloudinary.com/demo/video/upload/astroupaay-ecom/products/pukhraj-360.mp4',
+        mediaPublicId: 'astroupaay-ecom/products/pukhraj-360',
+        thumbnailUrl: 'https://res.cloudinary.com/demo/video/upload/astroupaay-ecom/products/pukhraj-360.jpg',
         mimeType: 'video/mp4',
         durationSeconds: 12.5,
         altText: '360 degree gemstone showcase',
@@ -264,8 +264,8 @@ describe('Customer Catalog API integration tests (/api/v1/categories & /api/v1/p
     await ProductMedia.create({
       productId: activeSimpleProduct.id,
       mediaType: 'image',
-      mediaUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/products/rudraksha.jpg',
-      mediaPublicId: 'japaika-ecom/products/rudraksha',
+      mediaUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/products/rudraksha.jpg',
+      mediaPublicId: 'astroupaay-ecom/products/rudraksha',
       isPrimary: true,
       sortOrder: 0,
     });
@@ -413,11 +413,11 @@ describe('Customer Catalog API integration tests (/api/v1/categories & /api/v1/p
       assert.equal(inactive, undefined);
       assert.equal(
         gemIn.mobileImageUrl,
-        'https://res.cloudinary.com/demo/image/upload/japaika-ecom/categories/gem-mobile.jpg'
+        'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/categories/gem-mobile.jpg'
       );
       assert.equal(
         gemIn.desktopImageUrl,
-        'https://res.cloudinary.com/demo/image/upload/japaika-ecom/categories/gem-desktop.jpg'
+        'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/categories/gem-desktop.jpg'
       );
       assert.equal(gemIn.imageUrl, undefined);
       assert.equal(gemIn.imagePublicId, undefined);
@@ -437,7 +437,7 @@ describe('Customer Catalog API integration tests (/api/v1/categories & /api/v1/p
       assert.equal(gemIn.subcategories[0].id, subSapphire.id);
       assert.equal(
         gemIn.subcategories[0].mobileImageUrl,
-        'https://res.cloudinary.com/demo/image/upload/japaika-ecom/categories/sapphire-mobile.jpg'
+        'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/categories/sapphire-mobile.jpg'
       );
       assert.equal(gemIn.subcategories[0].desktopImageUrl, null);
       assert.equal(gemIn.subcategories[0].imageUrl, undefined);
@@ -468,11 +468,11 @@ describe('Customer Catalog API integration tests (/api/v1/categories & /api/v1/p
       assert.equal(rootRes.body.data.category.subcategories.length, 1);
       assert.equal(
         rootRes.body.data.category.mobileImageUrl,
-        'https://res.cloudinary.com/demo/image/upload/japaika-ecom/categories/gem-mobile.jpg'
+        'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/categories/gem-mobile.jpg'
       );
       assert.equal(
         rootRes.body.data.category.desktopImageUrl,
-        'https://res.cloudinary.com/demo/image/upload/japaika-ecom/categories/gem-desktop.jpg'
+        'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/categories/gem-desktop.jpg'
       );
       assert.equal(rootRes.body.data.category.imageUrl, undefined);
       assert.equal(rootRes.body.data.category.mobileImagePublicId, undefined);
@@ -488,7 +488,7 @@ describe('Customer Catalog API integration tests (/api/v1/categories & /api/v1/p
       assert.equal(subRes.body.data.category.parent.slug, rootGemstones.slug);
       assert.equal(
         subRes.body.data.category.mobileImageUrl,
-        'https://res.cloudinary.com/demo/image/upload/japaika-ecom/categories/sapphire-mobile.jpg'
+        'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/categories/sapphire-mobile.jpg'
       );
       assert.equal(subRes.body.data.category.desktopImageUrl, null);
       assert.equal(subRes.body.data.category.imageUrl, undefined);

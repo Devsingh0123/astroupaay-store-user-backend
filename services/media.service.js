@@ -1,10 +1,10 @@
 import { v2 as cloudinary } from 'cloudinary';
 import { AppError } from '../utils/http.js';
 
-export const ALLOWED_CLOUDINARY_PREFIX = 'japaika-ecom/';
+export const ALLOWED_CLOUDINARY_PREFIX = 'astroupaay-ecom/';
 
 export const CLOUDINARY_FOLDERS = Object.freeze({
-  REVIEWS: 'japaika-ecom/reviews',
+  REVIEWS: 'astroupaay-ecom/reviews',
 });
 
 function hasCloudinaryCredentials() {
@@ -26,7 +26,7 @@ function hasCloudinaryCredentials() {
   return true;
 }
 
-export function isSafeJapaikaEcomPublicId(publicId) {
+export function isSafeAstroUpaayEcomPublicId(publicId) {
   return typeof publicId === 'string' && publicId.trim().startsWith(ALLOWED_CLOUDINARY_PREFIX);
 }
 
@@ -89,8 +89,8 @@ export async function deleteImageByPublicId(publicId) {
 
   const normalizedId = publicId.trim();
 
-  // Safety guard: strictly refuse to modify or delete any Cloudinary asset outside japaika-ecom/
-  if (!isSafeJapaikaEcomPublicId(normalizedId)) {
+  // Safety guard: strictly refuse to modify or delete any Cloudinary asset outside astroupaay-ecom/
+  if (!isSafeAstroUpaayEcomPublicId(normalizedId)) {
     return { deleted: false, reason: 'PROTECTED_EXTERNAL_ASSET' };
   }
 
@@ -115,7 +115,7 @@ export async function deleteImageByPublicId(publicId) {
 const mediaService = {
   ALLOWED_CLOUDINARY_PREFIX,
   CLOUDINARY_FOLDERS,
-  isSafeJapaikaEcomPublicId,
+  isSafeAstroUpaayEcomPublicId,
   uploadReviewImageBuffer,
   deleteImageByPublicId,
 };

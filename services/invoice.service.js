@@ -144,12 +144,12 @@ export function getIndianFinancialYear(date = new Date()) {
 }
 
 export function getInvoicePrefix(raw = process.env) {
-  const cleaned = String(raw.INVOICE_PREFIX || 'JPK')
+  const cleaned = String(raw.INVOICE_PREFIX || 'AUP')
     .trim()
     .toUpperCase()
     .replace(/[^A-Z0-9]/g, '')
     .slice(0, 4);
-  return cleaned || 'JPK';
+  return cleaned || 'AUP';
 }
 
 export function getSellerInvoiceProfile(raw = process.env) {
@@ -161,7 +161,7 @@ export function getSellerInvoiceProfile(raw = process.env) {
   const pan = trimOrNull(raw.SELLER_PAN)?.toUpperCase() || null;
 
   return {
-    legalName: trimOrNull(raw.SELLER_LEGAL_NAME) || 'Japaika',
+    legalName: trimOrNull(raw.SELLER_LEGAL_NAME) || 'AstroUpaay',
     gstin,
     pan,
     addressLine1: trimOrNull(raw.SELLER_ADDRESS_LINE1),
@@ -685,7 +685,7 @@ export function renderInvoicePdfBuffer(invoice, options = {}) {
     const shippingMinor = toMinorUnits(invoice.totals.shippingAmount);
     const docTitle = getDocumentTitle(invoice.invoiceType);
     const taxColumnHeader = invoice.taxLabel || (isIndia ? 'GST' : 'Tax');
-    const sellerName = invoice.seller.legalName || 'Japaika';
+    const sellerName = invoice.seller.legalName || 'AstroUpaay';
     const { header: headerStatus, paymentLine, isNormalPaid } = getStatusLabels(invoice);
 
     const doc = new PDFDocument({

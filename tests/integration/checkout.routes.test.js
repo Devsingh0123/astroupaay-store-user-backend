@@ -18,7 +18,7 @@ import {
 } from '../../models/index.js';
 import { ACCESS_COOKIE_NAME, signAccessToken } from '../../services/token.service.js';
 import razorpayService, { computePaymentSignature } from '../../services/razorpay.service.js';
-import { getIndianFinancialYear, sanitizeInvoiceFilename } from '../../services/invoice.service.js';
+import { getIndianFinancialYear, getInvoicePrefix, sanitizeInvoiceFilename } from '../../services/invoice.service.js';
 import emailService from '../../services/email.service.js';
 import { AppError } from '../../utils/http.js';
 
@@ -26,9 +26,11 @@ describe('Checkout & Razorpay Payments (INR & USD) integration tests (/api/v1/ch
   const runTag = crypto.randomBytes(3).toString('hex').toUpperCase();
   const slug = (name) => `chktest-${runTag.toLowerCase()}-${name}`;
   const sku = (code) => `CHK-${runTag}-${code}`;
-  const TEST_KEY_ID = 'rzp_test_japaika_key_id';
-  const TEST_KEY_SECRET = 'rzp_test_japaika_secret_key_32_chars';
-  const TEST_WEBHOOK_SECRET = 'rzp_test_japaika_webhook_secret_32';
+  const TEST_KEY_ID = 'rzp_test_astroupaay_key_id';
+  const TEST_KEY_SECRET = 'rzp_test_astroupaay_secret_key_32_chars';
+  const TEST_WEBHOOK_SECRET = 'rzp_test_astroupaay_webhook_secret_32';
+  const invoicePrefix = getInvoicePrefix();
+  const invoiceNumberPattern = new RegExp(`^${invoicePrefix}/\\d{2}-\\d{2}/\\d{5,}$`);
   const TEST_INTERNAL_API_KEY = 'test_internal_invoice_api_key_at_least_32_chars_long';
   let prevInternalApiKey;
 
@@ -73,7 +75,7 @@ describe('Checkout & Razorpay Payments (INR & USD) integration tests (/api/v1/ch
     seqBeforeTests = seqRows.length ? Number(seqRows[0].last_number) : null;
 
     customer = await User.create({
-      email: `checkout.${runTag.toLowerCase()}@japaika-test.local`,
+      email: `checkout.${runTag.toLowerCase()}@astroupaay-test.local`,
       fullName: 'Ananya Sharma',
       phone: '+919876543210',
       isEmailVerified: true,
@@ -83,7 +85,7 @@ describe('Checkout & Razorpay Payments (INR & USD) integration tests (/api/v1/ch
     customerCookie = `${ACCESS_COOKIE_NAME}=${signAccessToken(customer)}`;
 
     otherCustomer = await User.create({
-      email: `otherchk.${runTag.toLowerCase()}@japaika-test.local`,
+      email: `otherchk.${runTag.toLowerCase()}@astroupaay-test.local`,
       fullName: 'Other Buyer',
       isEmailVerified: true,
       status: 'active',
@@ -159,8 +161,8 @@ describe('Checkout & Razorpay Payments (INR & USD) integration tests (/api/v1/ch
     await ProductMedia.create({
       productId: p1.id,
       mediaType: 'image',
-      mediaUrl: 'https://res.cloudinary.com/demo/image/upload/japaika-ecom/products/pukhraj.webp',
-      mediaPublicId: 'japaika-ecom/products/pukhraj',
+      mediaUrl: 'https://res.cloudinary.com/demo/image/upload/astroupaay-ecom/products/pukhraj.webp',
+      mediaPublicId: 'astroupaay-ecom/products/pukhraj',
       isPrimary: true,
       sortOrder: 0,
     });
@@ -363,7 +365,7 @@ describe('Checkout & Razorpay Payments (INR & USD) integration tests (/api/v1/ch
 
     // Independent sequential invoice number issued on payment confirmation
     firstIssuedInvoiceNumber = verifyRes.body.data.order.invoice.invoiceNumber;
-    assert.match(firstIssuedInvoiceNumber, /^JPK\/\d{2}-\d{2}\/\d{5,}$/);
+    assert.match(firstIssuedInvoiceNumber, invoiceNumberPattern);
     assert.notEqual(firstIssuedInvoiceNumber, order.orderNumber);
     assert.ok(verifyRes.body.data.order.invoice.issuedAt);
 
@@ -443,7 +445,7 @@ describe('Checkout & Razorpay Payments (INR & USD) integration tests (/api/v1/ch
     assert.equal(dbOrder.paymentStatus, 'paid');
     assert.equal(dbOrder.razorpayPaymentId, `pay_${runTag}_US1`);
     secondIssuedInvoiceNumber = dbOrder.invoiceNumber;
-    assert.match(secondIssuedInvoiceNumber, /^JPK\/\d{2}-\d{2}\/\d{5,}$/);
+    assert.match(secondIssuedInvoiceNumber, invoiceNumberPattern);
     assert.notEqual(secondIssuedInvoiceNumber, order.orderNumber);
 
     // Verify strictly consecutive sequential numbering between IN order #1 and US order #2
@@ -721,7 +723,7 @@ describe('Checkout & Razorpay Payments (INR & USD) integration tests (/api/v1/ch
     assert.equal(internalPendingRes.body.error.code, 'INVOICE_UNAVAILABLE');
 
     const internalMissingRes = await request(app)
-      .get('/api/v1/internal/orders/JPK-20990101-NOTFND/invoice')
+      .get('/api/v1/internal/orders/AUP-20990101-NOTFND/invoice')
       .set('X-Internal-Api-Key', TEST_INTERNAL_API_KEY);
     assert.equal(internalMissingRes.status, 404);
     assert.equal(internalMissingRes.body.error.code, 'ORDER_NOT_FOUND');
@@ -760,7 +762,7 @@ describe('Checkout & Razorpay Payments (INR & USD) integration tests (/api/v1/ch
       .set('X-Internal-Api-Key', TEST_INTERNAL_API_KEY);
     assert.equal(selfHealRes.status, 200);
     const thirdInvoiceNumber = selfHealRes.body.data.invoice.invoiceNumber;
-    assert.match(thirdInvoiceNumber, /^JPK\/\d{2}-\d{2}\/\d{5,}$/);
+    assert.match(thirdInvoiceNumber, invoiceNumberPattern);
     assert.equal(
       Number(thirdInvoiceNumber.split('/').pop()),
       Number(secondIssuedInvoiceNumber.split('/').pop()) + 1
