@@ -1,0 +1,168 @@
+import { DataTypes } from 'sequelize';
+import { createDefaultProductTaxes } from './productVariant.model.js';
+
+export const PRODUCT_TYPES = Object.freeze({
+  SIMPLE: 'simple',
+  VARIANT: 'variant',
+});
+
+export const PRODUCT_STATUSES = Object.freeze({
+  DRAFT: 'draft',
+  ACTIVE: 'active',
+  ARCHIVED: 'archived',
+});
+
+export default function defineProductModel(sequelize) {
+  return sequelize.define(
+    'Product',
+    {
+      id: {
+        type: DataTypes.UUID,
+        defaultValue: DataTypes.UUIDV4,
+        primaryKey: true,
+        allowNull: false,
+      },
+      name: {
+        type: DataTypes.STRING(200),
+        allowNull: false,
+      },
+      slug: {
+        type: DataTypes.STRING(220),
+        allowNull: false,
+        unique: true,
+      },
+      productType: {
+        type: DataTypes.ENUM(...Object.values(PRODUCT_TYPES)),
+        allowNull: false,
+        defaultValue: PRODUCT_TYPES.SIMPLE,
+        field: 'product_type',
+      },
+      status: {
+        type: DataTypes.ENUM(...Object.values(PRODUCT_STATUSES)),
+        allowNull: false,
+        defaultValue: PRODUCT_STATUSES.DRAFT,
+      },
+      shortDescription: {
+        type: DataTypes.STRING(500),
+        allowNull: true,
+        defaultValue: null,
+        field: 'short_description',
+      },
+      sections: {
+        type: DataTypes.JSON,
+        allowNull: false,
+        defaultValue: () => [],
+      },
+      variantOptions: {
+        type: DataTypes.JSON,
+        allowNull: true,
+        defaultValue: null,
+        field: 'variant_options',
+      },
+      taxes: {
+        type: DataTypes.JSON,
+        allowNull: false,
+        defaultValue: createDefaultProductTaxes,
+      },
+      hsnCode: {
+        type: DataTypes.STRING(16),
+        allowNull: true,
+        defaultValue: null,
+        field: 'hsn_code',
+      },
+      certificateUrl: {
+        type: DataTypes.STRING(500),
+        allowNull: true,
+        defaultValue: null,
+        field: 'certificate_url',
+      },
+      certificatePublicId: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+        defaultValue: null,
+        field: 'certificate_public_id',
+      },
+      certificateResourceType: {
+        type: DataTypes.ENUM('image', 'raw'),
+        allowNull: true,
+        defaultValue: null,
+        field: 'certificate_resource_type',
+      },
+      certificateLabel: {
+        type: DataTypes.STRING(150),
+        allowNull: true,
+        defaultValue: null,
+        field: 'certificate_label',
+      },
+      weightGrams: {
+        type: DataTypes.INTEGER.UNSIGNED,
+        allowNull: true,
+        defaultValue: null,
+        field: 'weight_grams',
+      },
+      lengthCm: {
+        type: DataTypes.DECIMAL(8, 2),
+        allowNull: true,
+        defaultValue: null,
+        field: 'length_cm',
+      },
+      widthCm: {
+        type: DataTypes.DECIMAL(8, 2),
+        allowNull: true,
+        defaultValue: null,
+        field: 'width_cm',
+      },
+      heightCm: {
+        type: DataTypes.DECIMAL(8, 2),
+        allowNull: true,
+        defaultValue: null,
+        field: 'height_cm',
+      },
+      shippingNotes: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+        defaultValue: null,
+        field: 'shipping_notes',
+      },
+      isFeatured: {
+        type: DataTypes.BOOLEAN,
+        allowNull: false,
+        defaultValue: false,
+        field: 'is_featured',
+      },
+      isBestSeller: {
+        type: DataTypes.BOOLEAN,
+        allowNull: false,
+        defaultValue: false,
+        field: 'is_best_seller',
+      },
+      seoTitle: {
+        type: DataTypes.STRING(160),
+        allowNull: true,
+        defaultValue: null,
+        field: 'seo_title',
+      },
+      seoDescription: {
+        type: DataTypes.STRING(320),
+        allowNull: true,
+        defaultValue: null,
+        field: 'seo_description',
+      },
+      publishedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+        defaultValue: null,
+        field: 'published_at',
+      },
+    },
+    {
+      tableName: 'products',
+      timestamps: true,
+      paranoid: true,
+      underscored: true,
+      createdAt: 'created_at',
+      updatedAt: 'updated_at',
+      deletedAt: 'deleted_at',
+    }
+  );
+}
