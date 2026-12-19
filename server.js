@@ -28,6 +28,8 @@ let server;
 
 async function startServer() {
   try {
+
+    console.log("Starting server...");
     const { nodeEnv, port } = getServerConfig();
     const { host: dbHost, port: dbPort, name: dbName } = getDatabaseConfig();
     getJwtSecrets();
@@ -37,8 +39,19 @@ async function startServer() {
     getCorsOrigin();
     getTrustProxy();
 
+    console.log("Configuration validation passed");
+    console.log("Connecting to MySQL...");
+
+       const startedAt = Date.now();
+
     await sequelize.authenticate();
     console.info(`MySQL connected (${dbHost}:${dbPort}/${dbName})`);
+
+
+    console.log(`DB connected in ${Date.now() - startedAt}ms`);
+    console.info(`MySQL connected (${dbHost}:${dbPort}/${dbName})`);
+
+    console.log("Calling app.listen()...");
 
     server = app.listen(port, () => {
       console.info(`user-backend listening on port ${port} (${nodeEnv})`);
